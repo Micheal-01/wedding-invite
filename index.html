@@ -517,7 +517,11 @@ h2{font-family:var(--script); font-weight:400; font-size:clamp(2.3rem,8vw,3rem);
 .chapter h3{font-family:var(--script); font-weight:400; font-size:2rem; line-height:1.15; color:var(--ink); margin:.15rem 0 .35rem}
 .chapter p{font-size:1.08rem; line-height:1.55; color:#5a5470; white-space:pre-line}
 .story-details{margin-top:.65rem}
-.story-details summary{display:inline-block; color:var(--accent); font-size:.95rem; font-weight:600; cursor:pointer}
+.story-details summary{
+  position:sticky; top:.75rem; z-index:2; padding:.45rem .7rem;
+  color:var(--accent); background:#fbf7ef; border:1px solid rgba(176,148,106,.45);
+  border-radius:4px; box-shadow:0 2px 6px rgba(70,65,130,.12); font-size:.95rem; font-weight:600; cursor:pointer;
+}
 .story-details[open] summary{margin-bottom:.55rem}
 @media (max-width:560px){
   .story::before{left:14px}
@@ -771,12 +775,12 @@ const WEDDING = {
   storyIntro: "Larry & Shully",
   story: [
     { when: "Where it started", title: "How We Met",
-      teaser: "We first met during Larry’s NYSC days in Ilorin, at a program held at his home. Neither of us knew it would become the beginning of something beautiful.",
+      teaser: "We first met during my NYSC days in Ilorin, at a program held at my home. Neither of us knew it would become the beginning of something beautiful.",
       text: [
         "Larry: We first met during my NYSC days in Ilorin, at a program held at my place. It was one of those moments that seemed ordinary at the time, but would later become the beginning of something truly beautiful.",
-        "Shully: He had invited my friend to a function that was being held at his house. My friend then asked him if she could come along with me as well, and he agreed. So, I got the opportunity to attend the function, completely unaware that I was about to meet someone who would eventually become such an important part of my life.",
+        "Shully: He had invited my friend to a program that was being held at his house. My friend then asked him if she could come along with me as well, and he agreed. So, I got the opportunity to attend the program, completely unaware that I was about to meet someone who would eventually become such an important part of my life.",
         "Larry: Everyone came over, and we had a beautiful time together. As we interacted and got involved in different conversations, I began to notice Shully. There was just something different about her. She wasn’t only remarkably beautiful; she also carried the qualities of a good, elegant and well-mannered woman. I remember thinking to myself, this is exactly the kind of woman I’ve been looking for.",
-        "Shully: After the programme, Larry showed me a lot of care. He checked up on me to make sure I had arrived home safely, and from there, our conversations began. He always kept our conversations lively and interesting. At a time when I needed someone to talk to, he was there, and I genuinely enjoyed every bit of it.",
+        "Shully: After the programme, he showed me a lot of care. He checked up on me to make sure I had arrived home safely, and from there, our conversations began. He always kept our conversations lively and interesting. At a time when I needed someone to talk to, he was there, and I genuinely enjoyed every bit of it.",
         "Larry: And that was it! Ever since then, it has been a beautiful journey of love from both ends.",
         "Shully: Our love kept growing stronger and stronger with time. Our bond deepened, and what we shared became increasingly beautiful. It has been an amazing journey, and I wouldn’t trade the experience for anything.",
         "Larry: Looking back, everything that happened led us to this beautiful story. It reminds me that love is indeed a beautiful thing. Sometimes, all it takes is meeting that one person, and before you know it, an ordinary encounter becomes the beginning of a lifetime story.",
@@ -787,8 +791,9 @@ const WEDDING = {
       text: "Share a favourite memory from your early days together, or the moment you knew.",
       photo: "photos/firstdates.jpeg" },
     { when: "The big question", title: "The Proposal",
+      teaser: "What began as a luxury dinner invitation became a surprise proposal surrounded by family and friends.",
       text: [
-        "It all started when I told her I had received a platinum invitation to an exclusive luxury dinner date from one of my high-paying clients, with the opportunity to bring a date. She was so excited and couldn’t wait for what she thought would be a special evening.",
+        "It all started when I told her I had received a platinum invitation to an exclusive luxury dinner date from one of my high-paying clients, with the opportunity to bring a date (the invitation was part of my plan to surprise her). She was so excited and couldn’t wait for what she thought would be a special evening.",
         "She came over, and we picked out outfits together. She got herself all dressed up, did her makeup, and prepared for the night, completely unaware that I was planning something that would change our lives forever.",
         "While she was getting ready, I excused myself and headed to the venue to put the final touches on the surprise. Unknown to her, I had already brought her friends and family into the plan. Everyone was in place, and all that was left was for the woman of my dreams to walk through those doors.",
         "Then came the moment. She walked in, and there I was, waiting with flowers in my hands, ready to ask the most important question of my life. The look on her face, the surprise, the excitement, and the emotion made every bit of planning worthwhile.",
