@@ -329,8 +329,8 @@ body::before{ /* paper grain */
 
 .eyebrow{letter-spacing:.4em; text-transform:uppercase; font-size:.76rem; color:var(--muted); position:relative}
 .names{
-  position:relative; font-family:var(--script); font-weight:400;
-  font-size:clamp(3.1rem, 13vw, 5.4rem); line-height:1.05; margin:1rem 0 .8rem; padding:0 .15em;
+  position:relative; z-index:3; font-family:var(--script); font-weight:400;
+  font-size:clamp(3.1rem, 13vw, 5.4rem); line-height:1.3; margin:1rem 0 .8rem; padding:0 .15em;
 }
 .names .amp{display:block; font-size:.5em; margin:.05em 0}
 .lead{position:relative; font-size:clamp(1.12rem,3.6vw,1.32rem); font-style:italic; color:var(--muted); max-width:28em; margin:0 auto; line-height:1.5}
@@ -479,7 +479,7 @@ h2{font-family:var(--script); font-weight:400; font-size:clamp(2.3rem,8vw,3rem);
 
 /* arched portrait on the hero card */
 .portrait{
-  position:relative; width:min(62%,260px); aspect-ratio:3/4; margin:1.6rem auto 2.4rem;
+  position:relative; width:min(62%,260px); aspect-ratio:3/4; margin:1.6rem auto 4.5rem;
   padding:7px; border-radius:999px 999px 8px 8px;
   background:linear-gradient(145deg,#ead7a8,#b0946a 45%,#f1e1b6 70%,#a8875a);
   box-shadow:0 14px 30px rgba(70,65,130,.28);
@@ -503,10 +503,9 @@ h2{font-family:var(--script); font-weight:400; font-size:clamp(2.3rem,8vw,3rem);
 .polaroid{
   background:#fff; padding:9px 9px 34px; border-radius:2px;
   box-shadow:0 2px 4px rgba(70,65,130,.12), 0 14px 26px rgba(70,65,130,.2);
-  transform:rotate(-3deg); transition:transform .4s ease; position:relative;
+  transform:none; transition:transform .4s ease; position:relative;
 }
-.chapter:nth-child(even) .polaroid{transform:rotate(3deg)}
-.polaroid:hover{transform:rotate(0) scale(1.03)}
+.polaroid:hover{transform:scale(1.03)}
 .polaroid .pic{aspect-ratio:1; overflow:hidden}
 .polaroid::after{ /* washi tape */
   content:""; position:absolute; top:-10px; left:50%; width:64px; height:20px; transform:translateX(-50%) rotate(-4deg);
@@ -516,7 +515,10 @@ h2{font-family:var(--script); font-weight:400; font-size:clamp(2.3rem,8vw,3rem);
 .chapter:nth-child(even) .txt{text-align:right}
 .chapter .when{font-size:.75rem; letter-spacing:.32em; text-transform:uppercase; color:var(--accent); font-weight:600}
 .chapter h3{font-family:var(--script); font-weight:400; font-size:2rem; line-height:1.15; color:var(--ink); margin:.15rem 0 .35rem}
-.chapter p{font-size:1.08rem; line-height:1.55; color:#5a5470}
+.chapter p{font-size:1.08rem; line-height:1.55; color:#5a5470; white-space:pre-line}
+.story-details{margin-top:.65rem}
+.story-details summary{display:inline-block; color:var(--accent); font-size:.95rem; font-weight:600; cursor:pointer}
+.story-details[open] summary{margin-bottom:.55rem}
 @media (max-width:560px){
   .story::before{left:14px}
   .chapter{grid-template-columns:1fr; gap:1.1rem; padding:1rem 0 1.4rem 2.4rem}
@@ -739,15 +741,14 @@ const WEDDING = {
   dateTime: "2027-03-27T11:00",
   durationHours: 8,                      // used for the calendar event
 
-  venueName: "The Grand Pavilion",
-  venueAddress: "12 Admiralty Way, Lekki Phase 1, Lagos",
-  mapUrl: "https://maps.google.com/?q=Admiralty+Way+Lekki+Lagos",
+  venueName: "The KEO Experience Hotel & Events",
+  venueAddress: "54 Pipeline Road, Gaa-Akanbi (Off Offa Garage), Ilorin",
+  mapUrl: "https://maps.google.com/?q=54%20Pipeline%20Road%2C%20Gaa-Akanbi%20%28Off%20Offa%20Garage%29%2C%20Ilorin",
 
   schedule: [
-    { time: "11:00 AM", item: "Talk" },
-    { time: "2:00 PM",  item: "Cocktail Hour" },
-    { time: "3:30 PM",  item: "Reception & Dinner" },
-    { time: "7:00 PM",  item: "Dancing" }
+    { time: "1:00 PM", item: "Talk" },
+    { time: "2:00 PM",  item: "Reception & Dinner" },
+    { time: "7:00 PM",  item: "After Party" }
   ],
 
   notes: [
@@ -764,37 +765,61 @@ const WEDDING = {
      Put your pictures in a folder called "photos" next to this file,
      then write their names below, e.g. "photos/us.jpg".
      Leave "" to show a placeholder until you have the picture. */
-  heroPhoto: "photos/firstlook.jpeg",                         // the main couple portrait (portrait/tall photos look best)
+  heroPhoto: "photos/second.jpeg",                         // the main couple portrait (portrait/tall photos look best)
 
   /* ---------- OUR STORY ----------  replace the sample text with your own */
-  storyIntro: "Every love story is beautiful, but ours is our favourite.",
+  storyIntro: "Larry & Shully",
   story: [
     { when: "Where it started", title: "How We Met",
-      text: "Write a few lines about the day you first met: where you were and what you first noticed about each other.",
+      teaser: "We first met during Larry’s NYSC days in Ilorin, at a program held at his home. Neither of us knew it would become the beginning of something beautiful.",
+      text: [
+        "Larry: We first met during my NYSC days in Ilorin, at a program held at my place. It was one of those moments that seemed ordinary at the time, but would later become the beginning of something truly beautiful.",
+        "Shully: He had invited my friend to a function that was being held at his house. My friend then asked him if she could come along with me as well, and he agreed. So, I got the opportunity to attend the function, completely unaware that I was about to meet someone who would eventually become such an important part of my life.",
+        "Larry: Everyone came over, and we had a beautiful time together. As we interacted and got involved in different conversations, I began to notice Shully. There was just something different about her. She wasn’t only remarkably beautiful; she also carried the qualities of a good, elegant and well-mannered woman. I remember thinking to myself, this is exactly the kind of woman I’ve been looking for.",
+        "Shully: After the programme, Larry showed me a lot of care. He checked up on me to make sure I had arrived home safely, and from there, our conversations began. He always kept our conversations lively and interesting. At a time when I needed someone to talk to, he was there, and I genuinely enjoyed every bit of it.",
+        "Larry: And that was it! Ever since then, it has been a beautiful journey of love from both ends.",
+        "Shully: Our love kept growing stronger and stronger with time. Our bond deepened, and what we shared became increasingly beautiful. It has been an amazing journey, and I wouldn’t trade the experience for anything.",
+        "Larry: Looking back, everything that happened led us to this beautiful story. It reminds me that love is indeed a beautiful thing. Sometimes, all it takes is meeting that one person, and before you know it, an ordinary encounter becomes the beginning of a lifetime story.",
+        "And that is how our forever began. ❤️"
+      ].join("\n\n"),
       photo: "photos/firstdate.jpeg" },
     { when: "The first date", title: "Falling in Love",
       text: "Share a favourite memory from your early days together, or the moment you knew.",
       photo: "photos/firstdates.jpeg" },
     { when: "The big question", title: "The Proposal",
-      text: "Tell your guests how the proposal happened: the place, the surprise, the yes!",
+      text: [
+        "It all started when I told her I had received a platinum invitation to an exclusive luxury dinner date from one of my high-paying clients, with the opportunity to bring a date. She was so excited and couldn’t wait for what she thought would be a special evening.",
+        "She came over, and we picked out outfits together. She got herself all dressed up, did her makeup, and prepared for the night, completely unaware that I was planning something that would change our lives forever.",
+        "While she was getting ready, I excused myself and headed to the venue to put the final touches on the surprise. Unknown to her, I had already brought her friends and family into the plan. Everyone was in place, and all that was left was for the woman of my dreams to walk through those doors.",
+        "Then came the moment. She walked in, and there I was, waiting with flowers in my hands, ready to ask the most important question of my life. The look on her face, the surprise, the excitement, and the emotion made every bit of planning worthwhile.",
+        "What she thought was going to be a luxurious dinner date turned into a beautiful celebration of love, surrounded by the people who mean the most to her.",
+        "And when I finally asked her to spend forever with me, through all the emotions and excitement, she said YES! ❤️",
+        "It was more than just a proposal; it was a moment we will cherish for the rest of our lives. The beginning of forever, together."
+      ].join("\n\n"),
       photo: "photos/proposal.jpeg" },
     { when: "Forever starts", title: "Our Wedding Day",
       text: "And now we can't wait to begin this new chapter, surrounded by the people we love.",
-      photo: "photos/pic3.jpeg" }
+      photo: "photos/firstlook.jpeg" }
   ],
 
   /* ---------- GALLERY ----------  add as many as you like */
   gallery: [
-    { photo: "photos/candid.jpeg", caption: "First Look" },
-    { photo: "photos/nice.jpeg", caption: "Candid Moments" },
-    { photo: "photos/pic1.jpeg", caption: "The Ceremony" },
-    { photo: "photos/dancing.jpeg", caption: "Dancing" },
-    { photo: "photos/pic2.jpeg", caption: "First Dance" },
-    { photo: "photos/goodbye.jpeg", caption: "Goodbye" }
+    // { photo: "photos/candid.jpeg", caption: "First Look" },
+    // { photo: "photos/nice.jpeg", caption: "Candid Moments" },
+    // { photo: "photos/second.jpeg", caption: "The Ceremony" },
+    // { photo: "photos/dancing.jpeg", caption: "Dancing" },
+    // { photo: "photos/first.jpeg", caption: "First Dance" },
+    // { photo: "photos/goodbye.jpeg", caption: "Goodbye" }
+    { photo: "photos/candid.jpeg" },
+    { photo: "photos/nice.jpeg"},
+    { photo: "photos/second.jpeg"},
+    { photo: "photos/dancing.jpeg"},
+    { photo: "photos/first.jpeg" },
+    { photo: "photos/goodbye.jpeg"}
   ],
 
   signoff: "With love",
-  hashtag: "#SO2027",
+  hashtag: "#shully&herlarry",
 
   // Optional background music that starts when the invitation opens. Leave "" for none.
   musicUrl: "",
@@ -1329,7 +1354,8 @@ $("story").innerHTML = (WEDDING.story || []).map(c => `
     <div class="txt">
       <span class="when">${escapeHTML(c.when || "")}</span>
       <h3>${escapeHTML(c.title)}</h3>
-      <p>${escapeHTML(c.text)}</p>
+      ${c.teaser ? `<p>${escapeHTML(c.teaser)}</p>
+      <details class="story-details"><summary>Read their story</summary><p>${escapeHTML(c.text)}</p></details>` : `<p>${escapeHTML(c.text)}</p>`}
     </div>
   </li>`).join("");
 
